@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fabric.js Image Editor</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="toolbar">
+        <div class="group">
+            <label for="upload">Upload Image:</label>
+            <input type="file" id="upload" accept="image/*">
+        </div>
+
+        <div class="group">
+            <button id="addText">Add Text</button>
+            <select id="fontFamily">
+                <option value="Arial">Arial</option>
+                <option value="Courier New">Courier New</option>
+                <option value="Times New Roman">Times New Roman</option>
+            </select>
+            <input type="number" id="fontSize" value="24" min="8" max="200">
+            <button id="bold">B</button>
+            <button id="italic">I</button>
+            <button id="underline">U</button>
+            <input type="color" id="textColor" value="#000000">
+            <select id="textAlign">
+                <option value="left">Left</option>
+                <option value="center">Center</option>
+                <option value="right">Right</option>
+            </select>
+        </div>
+
+        <div class="group">
+            <label for="bgColor">Background:</label>
+            <input type="color" id="bgColor" value="#ffffff">
+        </div>
+
+        <div class="group">
+            <button id="flipX">Flip X</button>
+            <button id="flipY">Flip Y</button>
+            <button id="rotateLeft">⟲</button>
+            <button id="rotateRight">⟳</button>
+            <button id="undo">Undo</button>
+            <button id="remove">Remove</button>
+        </div>
+
+        <div class="group">
+            <button id="saveJSON">Save Project</button>
+            <button id="loadJSON">Load Project</button>
+            <button id="exportPNG">Export PNG</button>
+            <button id="exportJPEG">Export JPEG</button>
+        </div>
+        <button id="crop">Crop</button>
+        <button id="cancelCrop" style="display:none;">Cancel Crop</button>
+        <button id="applyCrop" style="display:none;">Apply Crop</button>
+    </div>
+
+    <div id="canvasContainer">
+        <canvas id="editorCanvas"></canvas>
+    </div>
+
+    <input type="file" id="loadJSONFile" accept=".json" style="display:none;">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.0/fabric.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
